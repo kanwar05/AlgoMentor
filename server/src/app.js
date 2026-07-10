@@ -9,6 +9,7 @@ import problemRoutes from "./routes/problemRoutes.js";
 import insightRoutes from "./routes/insightRoutes.js";
 import mockInterviewRoutes from "./routes/mockInterviewRoutes.js";
 import syncRoutes from "./routes/syncRoutes.js";
+import todayRoutes from "./routes/todayRoutes.js";
 import { errorHandler, notFound } from "./middleware/error.js";
 
 const app = express();
@@ -37,6 +38,7 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/problems", problemRoutes);
 app.use("/api/sync", syncRoutes);
 app.use("/api/mock-interviews", mockInterviewRoutes);
+app.use("/api/today", todayRoutes);
 app.use("/api", insightRoutes);
 app.use(notFound);
 app.use(errorHandler);
