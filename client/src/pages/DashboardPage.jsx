@@ -6,6 +6,7 @@ import ErrorState from "../components/ErrorState";
 import Heatmap from "../components/Heatmap";
 import Loader from "../components/Loader";
 import PageHeader from "../components/PageHeader";
+import TodayPracticeQueue from "../components/TodayPracticeQueue";
 import { useAuth } from "../context/AuthContext";
 import { demoAnalytics } from "../data/demoData";
 import { useRemoteData } from "../hooks/useRemoteData";
@@ -14,9 +15,10 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const { data, loading, error, refetch } = useRemoteData("/analytics", demoAnalytics);
   const header = <PageHeader eyebrow="Your command center" title={`Good ${new Date().getHours() < 12 ? "morning" : "work"}, ${user?.name?.split(" ")?.[0] || "there"}.`} description="Here’s the signal beneath your latest practice." action={<Link to="/app/recommendations" className="btn-secondary">What should I solve? <ArrowRight size={16} /></Link>} />;
-  if (loading) return <>{header}<Loader /></>;
-  if (error) return <>{header}<ErrorState message={error} onRetry={refetch} /></>;
-  if (!data) return <>{header}<EmptyState title="No data available" description="Start solving problems to generate analytics." /></>;
+  const today = <TodayPracticeQueue />;
+  if (loading) return <>{header}{today}<Loader /></>;
+  if (error) return <>{header}{today}<ErrorState message={error} onRetry={refetch} /></>;
+  if (!data) return <>{header}{today}<EmptyState title="No data available" description="Start solving problems to generate analytics." /></>;
 
   const {
     summary = {},
@@ -51,6 +53,7 @@ export default function DashboardPage() {
   return (
     <>
       {header}
+      {today}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         {cards.map(({ label, value, note, icon: Icon, color }) => <div key={label} className="card"><div className="flex items-start justify-between"><div><p className="text-sm font-semibold text-slate-500">{label}</p><p className="mt-2 font-display text-3xl font-extrabold">{value}</p><p className="mt-2 text-xs text-slate-400">{note}</p></div><span className={`grid h-11 w-11 place-items-center rounded-2xl ${color}`}><Icon size={21} /></span></div></div>)}
       </div>

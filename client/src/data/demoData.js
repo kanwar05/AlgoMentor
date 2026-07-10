@@ -117,3 +117,16 @@ export const demoRecommendations = [
   title, difficulty, topics, reason, companies, platform: "LeetCode",
   link: "https://leetcode.com/problemset/", score: 12 - i, savedForLater: false
 }));
+
+export const demoTodayQueue = {
+  queue: {
+    date: new Date().toISOString().slice(0, 10), status: "pending", completion: 0, estimatedMinutes: 140,
+    items: [
+      { _id: "today-revision", type: "revision", title: "Coin Change", difficulty: "Medium", topics: ["Dynamic Programming"], link: "https://leetcode.com/problems/coin-change/", reason: "Due from your adaptive revision schedule", estimatedMinutes: 25, status: "pending" },
+      { _id: "today-weak", type: "weak_topic", title: "Course Schedule", difficulty: "Medium", topics: ["Graph"], link: "https://leetcode.com/problems/course-schedule/", reason: "Strengthens Graph, your weakest topic", estimatedMinutes: 35, status: "pending" },
+      { _id: "today-stretch", type: "stretch", title: "Trapping Rain Water", difficulty: "Hard", topics: ["Array", "Two Pointers"], link: "https://leetcode.com/problems/trapping-rain-water/", reason: "Google-aligned difficulty progression", estimatedMinutes: 50, status: "pending" },
+      { _id: "today-mock", type: "mock_interview", title: "Google mock interview", difficulty: "Mixed", topics: [], link: "/app/mock-interview", reason: "Reinforces recall under interview pressure", estimatedMinutes: 30, status: "pending" }
+    ]
+  },
+  analytics: { completionPercent: 68, averageTimeMinutes: 32, skippedRatio: 8, longestStreak: 6 }
+};
