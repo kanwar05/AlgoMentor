@@ -11,6 +11,7 @@ import mockInterviewRoutes from "./routes/mockInterviewRoutes.js";
 import syncRoutes from "./routes/syncRoutes.js";
 import todayRoutes from "./routes/todayRoutes.js";
 import mistakeJournalRoutes from "./routes/mistakeJournalRoutes.js";
+import codeExecutionRoutes from "./routes/codeExecutionRoutes.js";
 import { errorHandler, notFound } from "./middleware/error.js";
 
 const app = express();
@@ -57,14 +58,12 @@ app.get("/", (_req, res) => {
     message: "AlgoMentor API is running"
   });
 });
-
 app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
     timestamp: new Date().toISOString()
   });
 });
-
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/problems", problemRoutes);
@@ -72,6 +71,7 @@ app.use("/api/sync", syncRoutes);
 app.use("/api/mock-interviews", mockInterviewRoutes);
 app.use("/api/today", todayRoutes);
 app.use("/api/mistake-journal", mistakeJournalRoutes);
+app.use("/api/code", codeExecutionRoutes);
 app.use("/api", insightRoutes);
 
 app.use(notFound);
