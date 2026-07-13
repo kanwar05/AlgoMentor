@@ -9,7 +9,7 @@ export function recommendationProblemId(problem) {
   return match?.[1] || String(problem.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export function recommendProblems(problems, weakTopics, targetCompany, feedbackItems = []) {
+export function recommendProblems(problems, weakTopics, targetCompany, feedbackItems = [], journalSignals = {}) {
   const solved = new Set(problems.map((item) => item.title.toLowerCase()));
   const weak = new Set(normalizeTopics(weakTopics.map((item) => item.topic)));
   const feedbackByProblem = new Map(feedbackItems.map((item) => [item.problemId, item.feedback]));
@@ -51,19 +51,22 @@ export function recommendProblems(problems, weakTopics, targetCompany, feedbackI
         0
       );
       const savedForLater = feedbackByProblem.get(problemId) === "save_for_later";
+      const journalBoost = topics.reduce((sum, topic) => sum + (journalSignals.topicWeights?.[topic] || 0), 0);
       const score = topicMatch * 5 +
         (companyMatch ? 4 : 0) +
         mediumBoost +
         difficultyAdjustment -
         relevancePenalty +
-        (savedForLater ? 20 : 0);
+        (savedForLater ? 20 : 0) + journalBoost;
       return {
         ...item,
         problemId,
         topics,
         score,
         savedForLater,
-        reason: topicMatch
+        reason: journalBoost
+          ? `Reinforces a pattern from your mistake journal in ${topics.filter((topic) => journalSignals.topicWeights?.[topic]).join(", ")}`
+          : topicMatch
           ? `Targets ${matchingTopics.join(", ")}`
           : companyMatch
             ? `Frequently aligned with ${targetCompany} interview patterns`

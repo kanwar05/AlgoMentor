@@ -12,6 +12,8 @@ import { recommendProblems } from "../services/recommendationService.js";
 import { completeRevisionTask, generateRevisionPlan } from "../services/revisionService.js";
 import { generateRoadmap } from "../services/roadmapService.js";
 import { HttpError } from "../utils/httpError.js";
+import MistakeJournal from "../models/MistakeJournal.js";
+import { journalRecommendationSignals } from "../services/mistakeJournalService.js";
 
 const recommendationFeedbackTypes = new Set([
   "too_easy",
@@ -80,14 +82,15 @@ export const completeRevisionPlanTask = asyncHandler(async (req, res) => {
 });
 
 export const getRecommendations = asyncHandler(async (req, res) => {
-  const [analytics, feedback, solvedProblems] = await Promise.all([
+  const [analytics, feedback, solvedProblems, journalEntries] = await Promise.all([
     loadAnalytics(req.user),
     RecommendationFeedback.find({ userId: req.user._id }).sort({ createdAt: -1 }).lean(),
-    loadSolvedRecommendationProblems(req.user._id, problemBank.map((problem) => problem.title))
+    loadSolvedRecommendationProblems(req.user._id, problemBank.map((problem) => problem.title)),
+    MistakeJournal.find({ user: req.user._id }).sort({ createdAt: -1 }).limit(200).select("mistakeType topics timeWasted").lean()
   ]);
   res.json({
     targetCompany: req.user.targetCompany,
-    recommendations: recommendProblems(solvedProblems, analytics.weakTopics, req.user.targetCompany, feedback)
+    recommendations: recommendProblems(solvedProblems, analytics.weakTopics, req.user.targetCompany, feedback, journalRecommendationSignals(journalEntries))
   });
 });
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BarChart3, BookOpenCheck, BrainCircuit, BriefcaseBusiness, ChevronRight, ClipboardList, CloudDownload, LayoutDashboard, LogOut, Menu, Moon, Route, Sparkles, Sun, UserRound, X } from "lucide-react";
+import { BarChart3, BookOpenCheck, BrainCircuit, BriefcaseBusiness, ChevronRight, ClipboardList, CloudDownload, LayoutDashboard, LogOut, Menu, Moon, NotebookPen, Route, Sparkles, Sun, UserRound, X } from "lucide-react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import Brand from "../components/Brand";
 import { useAuth } from "../context/AuthContext";
@@ -7,6 +7,7 @@ import { useAuth } from "../context/AuthContext";
 const nav = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/app/problems", label: "Problems", icon: BookOpenCheck },
+  { to: "/app/mistake-journal", label: "Mistake journal", icon: NotebookPen },
   { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/app/roadmap", label: "Roadmap", icon: Route },
   { to: "/app/revision", label: "Revision plan", icon: ClipboardList },
