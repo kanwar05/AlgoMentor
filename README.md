@@ -457,6 +457,19 @@ score =
 
 Every component is normalized to 0–100. Weak and revision-heavy topic signals reduce coverage credit, preventing raw volume from inflating readiness.
 
+## Code execution sandbox
+
+The API host must have a running Docker daemon and permission to invoke the `docker` CLI. Pull the configured runtime images before serving execution traffic:
+
+```bash
+docker pull node:22-alpine
+docker pull python:3.13-alpine
+docker pull gcc:14
+docker pull eclipse-temurin:21-jdk-alpine
+```
+
+Executions run without network access or Linux capabilities, as a non-root user, with a read-only source mount and bounded CPU, memory, processes, output, and wall-clock time. Configure queue and image settings with the `EXECUTION_*` variables in `.env.example`. In production, run the API on a dedicated worker host; access to the Docker socket is privileged and should never be exposed to the public network.
+
 ## Screenshots
 
 Screenshots are stored in [`screenshots/`](screenshots/).
@@ -501,5 +514,3 @@ Screenshots are stored in [`screenshots/`](screenshots/).
 - CI/CD pipeline and deployment health monitoring
 - Cohort benchmarking
 - LLM-generated hints grounded in the user's own notes
-
-
