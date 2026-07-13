@@ -16,6 +16,7 @@ const RecommendationsPage = lazy(() => import("./pages/RecommendationsPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const PlatformSyncPage = lazy(() => import("./pages/PlatformSyncPage"));
 const MockInterviewPage = lazy(() => import("./pages/MockInterviewPage"));
+const MistakeJournalPage = lazy(() => import("./pages/MistakeJournalPage"));
 
 function Protected({ children }) {
   const { user } = useAuth();
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="problems" element={<ProblemsPage />} />
           <Route path="problems/new" element={<ProblemFormPage />} />
           <Route path="problems/:id/edit" element={<ProblemFormPage />} />
+          <Route path="mistake-journal" element={<MistakeJournalPage />} />
           <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="roadmap" element={<RoadmapPage />} />
           <Route path="revision" element={<RevisionPlanPage />} />

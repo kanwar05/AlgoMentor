@@ -6,6 +6,7 @@ import ErrorState from "../components/ErrorState";
 import Loader from "../components/Loader";
 import PageHeader from "../components/PageHeader";
 import { useAuth } from "../context/AuthContext";
+import MistakeJournalModal from "../components/MistakeJournalModal";
 
 const topics = ["Array", "String", "Hashing", "Two Pointers", "Sliding Window", "Binary Search", "Linked List", "Stack", "Queue", "Recursion", "Backtracking", "Tree", "BST", "Heap", "Graph", "BFS/DFS", "Dijkstra", "MST", "Dynamic Programming", "Greedy", "Bit Manipulation"];
 const emptyForm = () => ({
@@ -30,6 +31,7 @@ export default function ProblemFormPage() {
   const [loading, setLoading] = useState(Boolean(id && !existing));
   const [loadError, setLoadError] = useState(null);
   const [form, setForm] = useState({ ...emptyForm(), ...(existing || {}) });
+  const [solvedProblem, setSolvedProblem] = useState(null);
 
   const loadProblem = useCallback(async () => {
     if (!id || existing) return;
@@ -62,7 +64,10 @@ export default function ProblemFormPage() {
     setError(null);
     setSaving(true);
     try {
-      if (!demoMode) await (id ? api.put(`/problems/${id}`, form) : api.post("/problems", form));
+      if (!demoMode) {
+        const response = await (id ? api.put(`/problems/${id}`, form) : api.post("/problems", form));
+        if (!id && form.status === "Solved") { setSolvedProblem(response.data.problem); return; }
+      }
       navigate("/app/problems");
     } catch (err) { setError(err.response?.data?.message || err.message || "Could not save the problem."); }
     finally { setSaving(false); }
@@ -89,6 +94,7 @@ export default function ProblemFormPage() {
           <button disabled={saving} className="btn-primary w-full py-3.5">{saving ? "Saving…" : id ? "Save changes" : "Add to tracker"} <Plus size={17} /></button>
         </div>
       </form>
+      {solvedProblem && <MistakeJournalModal problem={solvedProblem} onClose={() => navigate("/app/problems")} onSaved={() => navigate("/app/mistake-journal")} />}
     </>
   );
 }
